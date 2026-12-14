@@ -1,4 +1,5 @@
 using CheckoutControl.Core;
+using Microsoft.VisualBasic;
 using Moq;
 using NUnit.Framework;
 
@@ -41,7 +42,38 @@ public class CheckoutServiceTests
     // 2) Assert.Throws при отрицателна сума
     //2
     // return amount >=100m;
+
     // 3) Setup / Returns + Assert.That за промокод SAVE10
+
+    //3
+    [Test]
+    public void IsFreeDelivery_NegativeAmount_ThrowsException()
+    {
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => checkout.IsFreeDelivery(-1m));
+    }
     // 4) Verify / Times.Once за SAVE10
+
+    //4
+    [Test]
+    public void CalculateFinalPrice_Save10_Returns70()
+    {
+        var discountMock = new Mock<IDiscountService>();
+
+        discountMock.Setup(x => x.GetDiscount("SAVE10"))
+                    .Returns(10m);
+
+        var checkout = new CheckoutService(discountMock.Object);
+
+        decimal actual = checkout.CalculateFinalPrice(80m, "SAVE10");
+
+        Assert.That(actual, Is.EqualTo(70m));
+
+      
+    }
     // 5) Verify / Times.Never за празен промокод
+
+
 }
