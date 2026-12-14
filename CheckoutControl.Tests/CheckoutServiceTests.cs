@@ -25,7 +25,7 @@ public class CheckoutServiceTests
     // ТУК ДОБАВЕТЕ СВОИТЕ ТЕСТОВЕ.
     // 1) [TestCase] за 99, 100 и 101
 
-    // Задача 1
+    // 1
     [TestCase(99, false)]
     [TestCase(100, true)]
     [TestCase(101, true)]
@@ -39,6 +39,8 @@ public class CheckoutServiceTests
         Assert.That(actual, Is.EqualTo(expected));
     }
     // 2) Assert.Throws при отрицателна сума
+    //2
+    // return amount >=100m;
     // 3) Setup / Returns + Assert.That за промокод SAVE10
     // 4) Verify / Times.Once за SAVE10
     // 5) Verify / Times.Never за празен промокод
