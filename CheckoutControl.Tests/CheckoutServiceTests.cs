@@ -21,6 +21,9 @@ public class CheckoutServiceTests
 
         // Assert
         Assert.That(actual, Is.True);
+
+        //Проверяваме 6та
+        discountMock.Verify(x => x.GetDiscount(It.IsAny<string>()), Times.Never());
     }
 
     // ТУК ДОБАВЕТЕ СВОИТЕ ТЕСТОВЕ.
@@ -71,7 +74,9 @@ public class CheckoutServiceTests
 
         Assert.That(actual, Is.EqualTo(70m));
 
-      
+        discountMock.Verify(x => x.GetDiscount("SAVE10"), Times.Once());
+
+
     }
     // 5) Verify / Times.Never за празен промокод
     // 5
@@ -88,7 +93,5 @@ public class CheckoutServiceTests
 
         discountMock.Verify(x => x.GetDiscount(It.IsAny<string>()),Times.Never());
     }
-
-
 
 }
