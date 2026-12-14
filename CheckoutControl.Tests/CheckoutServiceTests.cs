@@ -74,6 +74,21 @@ public class CheckoutServiceTests
       
     }
     // 5) Verify / Times.Never за празен промокод
+    // 5
+    [Test]
+    public void CalculateFinalPrice_EmptyCode_Returns80()
+    {
+        var discountMock = new Mock<IDiscountService>();
+
+        var checkout = new CheckoutService(discountMock.Object);
+
+        decimal actual = checkout.CalculateFinalPrice(80m, "");
+
+        Assert.That(actual, Is.EqualTo(80m));
+
+        discountMock.Verify(x => x.GetDiscount(It.IsAny<string>()),Times.Never());
+    }
+
 
 
 }
